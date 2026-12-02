@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Iburiton (Mist Element)",
+    "type": "poder",
+    "system": {
+      "tipo": "Restricted Clan Power",
+      "elemento": "Mist",
+      "nivelUsado": 1,
+      "descricao": "<p><strong>Prerequisites:</strong> Iburi clan, Spirit 2, and Mist Body. Purchase levels using the normal Ninpou rules.</p><p>Add 1 to Iburiton technique difficulties. Long range is 15 m + 3 m per Spirit level. Creations, manipulation and area dimensions can reach 1 m per Spirit level. Creations have Hardness 1 and are vulnerable to Wind Release in elemental clashes. Nonphysical attacks can disperse them, subject to the normal technique clash rules.</p><p>Mist and Immerse (mist or fog only), including their evolutions, are granted when their requirements are met. Available effects by minimum level: Cannon (1); Create Weapon, Orb, Beam, Immerse and Mist (2); Arrows and Ricochet (3); Column, Energize, Cloud and Destructive Breath (4); Missile, Explosive Wave and Fuuton Poisonous (5). Exclusive effects are Suffocation (6) and Possession (8, evolution at 10).</p><p>Source: <em>Iburi Clan Revised</em>, printed pp. 5–8. Lizando “Hikarii” Almeida and Ricardo “TheNewbie” Oliveira. Adapted under <a href=\"https://creativecommons.org/licenses/by-nc-sa/2.5/br/\">CC BY-NC-SA 2.5 BR</a>.</p>"
+    },
+    "flags": {"sns-supplemental-hijutsu": {"clan": "Iburi", "category": "Restricted Powers", "level": 1}}
+  },
+  {
+    "name": "Mist Body",
+    "type": "aptidao",
+    "system": {
+      "preRequisito": "Iburi clan; Spirit 2; character creation only. Spirit 10 to purchase the second rank.",
+      "descricao": "<p>Passive. Fuuton damage is doubled. Halve non-energized physical strike damage except Ninpou-derived powers. At 0 Chakra, a gale or Fuuton strike drops you to 0 Vitality. A second strike or another round in the gale kills you. Escape a physical restraint without a test as a Standard Action, or a Partial Action with Slender Body or Accelerated Technique.</p><p>Rank 2 adds Intangibility (Standard Action, 3 Chakra, up to 5 rounds per combat or 10 minutes per scene, increased to 10 rounds or 2 hours at Spirit 16). While dispersed, you may speak and use Suffocation or Possession. Intangible Defense uses a Partial Action and half Spirit in Chakra with an LM +2 test and is unavailable against Fuuton. Low Density costs 2 Chakra and a Partial Action and grants Winged and Flight equal to Spirit for the scene.</p><p>Source: <em>Iburi Clan Revised</em>, printed pp. 5–6. Lizando “Hikarii” Almeida and Ricardo “TheNewbie” Oliveira. Adapted under <a href=\"https://creativecommons.org/licenses/by-nc-sa/2.5/br/\">CC BY-NC-SA 2.5 BR</a>.</p>"
+    },
+    "flags": {"sns-supplemental-hijutsu": {"clan": "Iburi", "category": "Restricted Aptitudes", "level": 1}}
+  },
+  {
+    "name": "Suffocation",
+    "type": "elemento",
+    "system": {
+      "powerPoints": 0,
+      "descricao": "<p>Iburiton 6 effect. Requires Mist Body 2 and active Intangibility. Full Action, range equal to your movement, Concentration. Roll Melee Combat against the target's defense without close-combat penalty. On hit, enter the target and deal Spirit damage multiplied by the 2d8 damage degree, ignoring Hardness. You cannot be targeted while inside. At the start of each of the target's turns, it makes a free Vigor test at standard power difficulty −2, decreasing by 1 per affected turn. Failure repeats the damage with a new degree roll. Success expels you adjacent, ends Intangibility and prevents that turn's damage.</p><p>Source: <em>Iburi Clan Revised</em>, p. 7. Lizando “Hikarii” Almeida and Ricardo “TheNewbie” Oliveira. <a href=\"https://creativecommons.org/licenses/by-nc-sa/2.5/br/\">CC BY-NC-SA 2.5 BR</a>.</p>"
+    },
+    "flags": {"sns-supplemental-hijutsu": {"clan": "Iburi", "category": "Restricted Effects", "level": 6}}
+  },
+  {
+    "name": "Possession",
+    "type": "elemento",
+    "system": {
+      "powerPoints": 0,
+      "descricao": "<p>Iburiton 8 effect. Requires Suffocation and Mist Body 2. Full Action, range equal to your movement, Concentration. Roll Melee Combat without the close-combat penalty. On a hit, resolve control as Shintenshin with these changes: you are inside the target and protected, the target resists with Vigor at standard power difficulty −4, and you do not share the target's damage or harmful conditions. When the target takes damage, pass a Concentration test to stay inside. If expelled, take fixed damage equal to twice NC. The level-10 evolution changes the resistance modifier to −2.</p><p>Source: <em>Iburi Clan Revised</em>, pp. 7–8. Lizando “Hikarii” Almeida and Ricardo “TheNewbie” Oliveira. <a href=\"https://creativecommons.org/licenses/by-nc-sa/2.5/br/\">CC BY-NC-SA 2.5 BR</a>.</p>"
+    },
+    "flags": {"sns-supplemental-hijutsu": {"clan": "Iburi", "category": "Restricted Effects", "level": 8}}
+  },
+  {
+    "name": "Misuto Bunshin (Mist Clone)",
+    "type": "elemento",
+    "system": {
+      "powerPoints": 0,
+      "custo": "1 Chakra per clone",
+      "descricao": "<p>Requires Clone and Mist (Iburiton). Standard Action, Personal, Continuous, 1 Chakra per clone. Follow the Clone aptitude, with no accuracy penalty to Melee Combat, Ranged Combat or Dodge. Your Iburiton effects can originate from a mist clone. Mist clones can use Mist Body benefits without Chakra cost. A clone can disperse into existing mist to add 10 m to its diameter, even as it is destroyed. A True Clone can use your Suffocation at your Chakra expense, without the Partner Rule damage penalty for starting or maintaining it. Expulsion destroys that clone.</p><p>Source: <em>Iburi Clan Revised</em>, p. 8. Lizando “Hikarii” Almeida and Ricardo “TheNewbie” Oliveira. <a href=\"https://creativecommons.org/licenses/by-nc-sa/2.5/br/\">CC BY-NC-SA 2.5 BR</a>.</p>"
+    },
+    "flags": {"sns-supplemental-hijutsu": {"clan": "Iburi", "category": "Restricted Techniques"}}
+  },
+  {
+    "name": "Tenrō (Heavenly Prison)",
+    "type": "poder",
+    "system": {
+      "tipo": "Homebrew Restricted Power",
+      "elemento": "Fire",
+      "nivelUsado": 1,
+      "custoChakra": 4,
+      "descricao": "<p><strong>Prerequisites:</strong> Fire Release training and GM approval. Standard Action, touch, 4 Chakra. The target makes the standard power resistance check. On a failure it is branded for the scene. You can maintain one brand at a time. Full immersion suppresses it while underwater. Suitable seal removal uses the standard resistance procedure.</p><p><strong>Level 1:</strong> −1 accuracy on chakra-dependent powers. <strong>Level 2:</strong> −2 accuracy. Once per round when the target attempts a chakra-dependent power, you may react for 2 Chakra. On a failed resistance check, interrupt the power and its cost stays spent.</p><p><strong>Level 3:</strong> Designate a boundary within 30 m when applying the seal. Once per round, react when the target willingly crosses it, spending 3 Chakra for 4 fire damage on failed resistance or 2 on success. The optional Controlled Ignition uses a Standard Action at 30 m for the same cost and damage and cannot combine with boundary ignition in the same round.</p><p><strong>Level 4:</strong> Standard Action and 5 Chakra to create a 4-fire-damage melee blade for the scene. Once per round, spend 2 Chakra after hitting your branded target for +2 fire damage. <strong>Level 5:</strong> Complete Action, touch and 8 Chakra to replace the brand on failed resistance. The penalty becomes −3 and Chakra Interference costs no Chakra once per round. It still allows resistance.</p><p>Source: <em>Tenrō — Heavenly Prison</em>, fan-made Hijutsu supplement, p. 1.</p>"
+    },
+    "flags": {"sns-supplemental-hijutsu": {"hijutsu": "Tenrō", "groupType": "Hijutsu", "category": "Restricted Powers", "level": 1}}
+  }
+]

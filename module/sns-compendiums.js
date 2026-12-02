@@ -22,6 +22,7 @@ const SNS_FILES=[
  ['sns-hijutsu-vol2-chapter3-continuation__items.json','Hijutsu Volume 2 Chapter 3','hijutsu'],
  ['sns-hijutsu-vol2-pasted-hijutsus__items.json','Hijutsu Volume 2 Supplemental','hijutsu'],
  ['sns-hijutsus-vol1-jinchuuriki__items.json','Jinchuuriki Powers','hijutsu'],
+ ['sns-supplemental-hijutsu__items.json','Supplemental Hijutsu','mixed'],
  ['sns-poisons-advanced-guide__poisons.json','Advanced Guide Poisons','poison'],
  ['sns-weapon-library__weapons.json','Weapon Library','equipment'],
  ['sns-weapon-library__armor.json','Armor Library','equipment'],
@@ -152,6 +153,28 @@ function normalize(raw,source,file,index,scope){
  const icon=group==='poisons'?'icons/svg/poison.svg':group==='equipment'?'icons/svg/sword.svg':meta.kind==='Aptitudes'?'icons/svg/upgrade.svg':'icons/svg/book.svg';
  return {name,type,system,img:raw.img||icon,flags:{[SNSC]:{...(raw.flags?.[SNSC]||{}),compendiumUid:`${file}:${index}`,source,category:group,hierarchy:meta,sourceFlags:raw.flags||{},generatedBy:'sns-compendiums'}}};
 }
+let restrictedCatalog;
+
+export function loadRestrictedAbilityCatalog() {
+ if (!restrictedCatalog) {
+  const sources = SNS_FILES.filter(([, , scope]) => ['clan', 'hijutsu', 'mixed'].includes(scope));
+  restrictedCatalog = Promise.all(sources.map(async ([file, source, scope]) => {
+   const response = await fetch(`systems/${SNSC}/integrated/data/${file}`);
+   if (!response.ok) throw Error(`Could not load ${file} (HTTP ${response.status})`);
+   const rows = await response.json();
+   return rows.flatMap((row, index) => {
+    if (row.type !== 'poder' && file !== 'sns-supplemental-hijutsu__items.json') return [];
+    const doc = normalize(row, source, file, index, scope);
+    return doc ? [doc] : [];
+   });
+  })).then(groups => groups.flat()).catch(error => {
+   restrictedCatalog = undefined;
+   throw error;
+  });
+ }
+ return restrictedCatalog;
+}
+
 async function folderFor(pack,path,cache){
  let parent=null;
  for(const name of path){
