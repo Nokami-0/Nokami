@@ -1,3 +1,4 @@
+import {reibi} from './reibi.mjs';
 import {tailedBeasts} from './tailed-beasts.mjs';
 import {suien} from './suien.mjs';
 import {hanzaki} from './hanzaki.mjs';
@@ -327,6 +328,7 @@ async function buildBossBestiary(basicJutsu) {
  const clanCatalog = await clanResponse.json();
  const templates = [
   ...tailedBeasts(SYS),
+  reibi(SYS),
   {actor:ghostSamurai, folderName:'Land of Birds'},
   {actor:lordSagi(SYS), folderName:'Land of Birds'},
   {actor:samuraiCaptain, folderName:'Land of Iron'},

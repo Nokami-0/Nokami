@@ -1,3 +1,4 @@
+import { assertReibiAlive, feedDarkChakra, isReibi, regenerateReibi } from './reibi.mjs';
 import {aptitudeEffects, weaponAptitudeEffects} from './aptitude-effects.js';
 import {henchmanNumbers} from "./village-henchmen.mjs";
 import {placeSnsWeaponArea} from './sns-weapon-area.js';
@@ -111,6 +112,8 @@ export class ShinobiActorSheet extends BaseActorSheet {
       context.system.defesas.durezaTotal = systemData.defesas.durezaTotal;
       context.system.defesas.absorptionTotal = systemData.defesas.absorptionTotal;
     }
+    context.reibi = isReibi(this.actor);
+    context.canFeedDarkChakra = context.reibi && game.user.isGM && this.actor.isOwner;
     context.unlimitedResources = hasUnlimitedResources(this.actor);
     Object.assign(context,summonSheetContext(this.actor,game.actors));
     if(!context.isSummon){Object.assign(context,await puppetTabContext(this.actor));}
@@ -281,6 +284,58 @@ export class ShinobiActorSheet extends BaseActorSheet {
 
   activateListeners(html) {
     super.activateListeners(html);
+    html.find(".sns-feed-dark-chakra").on("click", () => {
+      if (!game.user.isGM || !this.actor.isOwner || !isReibi(this.actor)) return;
+      new Dialog({
+        title: "Feed on Negative Emotions",
+        content: '<p>Count other creatures within 20 m feeling intense fear, hatred, despair, or murderous intent. Players decide for their own characters. Gain 2 Dark Chakra per creature, up to 6 this round.</p><label>Qualifying creatures <input name="sources" type="number" min="0" step="1" value="0"></label>',
+        buttons: {
+          feed: { label: "Feed", callback: async dialog => {
+            try {
+              const count = Number(dialog.find('[name="sources"]').val());
+              const gain = await feedDarkChakra(this.actor, count, game.combat);
+              ui.notifications.info(`Reibi recovered ${gain} Dark Chakra.`);
+            } catch (error) {
+              ui.notifications.warn(error.message);
+            }
+          }},
+          cancel: { label: "Cancel" }
+        },
+        default: "cancel"
+      }).render(true);
+    });
+    html.find(".sns-regenerate-reibi").on("click", () => {
+      if (!game.user.isGM || !this.actor.isOwner || !isReibi(this.actor)) return;
+      const resolve = async (dialog, limb = false) => {
+        try {
+          const amount = Number(dialog.find('[name="spend"]').val());
+          const { healed, spent } = await regenerateReibi(this.actor, amount, limb);
+          ui.notifications.info(limb
+            ? `Reibi spent ${spent} Dark Chakra. Remove the injury when the full round is complete.`
+            : `Reibi recovered ${healed} Vitality and spent ${spent} Dark Chakra.`);
+        } catch (error) {
+          ui.notifications.warn(error.message);
+        }
+      };
+      new Dialog({
+        title: "Dark Chakra Regeneration",
+        content: '<p>After damage, each Dark Chakra heals up to 2 Vitality. Reattaching a recovered part takes one full round at no Dark Chakra cost. Regrowing one limb costs 6 Dark Chakra and takes a full round.</p><label>Dark Chakra to spend on healing <input name="spend" type="number" min="1" step="1" value="1"></label>',
+        buttons: {
+          heal: { label: "Heal Vitality", callback: dialog => resolve(dialog) },
+          reattach: { label: "Reattach Part", callback: () => {
+            try {
+              assertReibiAlive(this.actor);
+              ui.notifications.info("Bring the severed part into contact with Reibi. Clear the injury when the full round is complete.");
+            } catch (error) {
+              ui.notifications.warn(error.message);
+            }
+          }},
+          limb: { label: "Regrow Limb", callback: dialog => resolve(dialog, true) },
+          cancel: { label: "Cancel" }
+        },
+        default: "cancel"
+      }).render(true);
+    });
     // A broken optional tab must not disable basic inventory actions.
     try{activatePuppetTab(html,this.actor);}catch(error){console.error('Puppet tab initialization failed',error);}
     html.find(".sns-technique-browser-open").on("click", event => { event.preventDefault(); openSnsAbilityBrowser(this.actor,true); });
