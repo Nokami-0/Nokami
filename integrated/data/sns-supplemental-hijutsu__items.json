@@ -8,7 +8,13 @@
       "nivelUsado": 1,
       "descricao": "<p><strong>Prerequisites:</strong> Iburi clan, Spirit 2, and Mist Body. Purchase levels using the normal Ninpou rules.</p><p>Add 1 to Iburiton technique difficulties. Long range is 15 m + 3 m per Spirit level. Creations, manipulation and area dimensions can reach 1 m per Spirit level. Creations have Hardness 1 and are vulnerable to Wind Release in elemental clashes. Nonphysical attacks can disperse them, subject to the normal technique clash rules.</p><p>Mist and Immerse (mist or fog only), including their evolutions, are granted when their requirements are met. Available effects by minimum level: Cannon (1); Create Weapon, Orb, Beam, Immerse and Mist (2); Arrows and Ricochet (3); Column, Energize, Cloud and Destructive Breath (4); Missile, Explosive Wave and Fuuton Poisonous (5). Exclusive effects are Suffocation (6) and Possession (8, evolution at 10).</p><p>Source: <em>Iburi Clan Revised</em>, printed pp. 5–8. Lizando “Hikarii” Almeida and Ricardo “TheNewbie” Oliveira. Adapted under <a href=\"https://creativecommons.org/licenses/by-nc-sa/2.5/br/\">CC BY-NC-SA 2.5 BR</a>.</p>"
     },
-    "flags": {"sns-supplemental-hijutsu": {"clan": "Iburi", "category": "Restricted Powers", "level": 1}}
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Iburi",
+        "category": "Restricted Powers",
+        "level": 1
+      }
+    }
   },
   {
     "name": "Mist Body",
@@ -17,7 +23,13 @@
       "preRequisito": "Iburi clan; Spirit 2; character creation only. Spirit 10 to purchase the second rank.",
       "descricao": "<p>Passive. Fuuton damage is doubled. Halve non-energized physical strike damage except Ninpou-derived powers. At 0 Chakra, a gale or Fuuton strike drops you to 0 Vitality. A second strike or another round in the gale kills you. Escape a physical restraint without a test as a Standard Action, or a Partial Action with Slender Body or Accelerated Technique.</p><p>Rank 2 adds Intangibility (Standard Action, 3 Chakra, up to 5 rounds per combat or 10 minutes per scene, increased to 10 rounds or 2 hours at Spirit 16). While dispersed, you may speak and use Suffocation or Possession. Intangible Defense uses a Partial Action and half Spirit in Chakra with an LM +2 test and is unavailable against Fuuton. Low Density costs 2 Chakra and a Partial Action and grants Winged and Flight equal to Spirit for the scene.</p><p>Source: <em>Iburi Clan Revised</em>, printed pp. 5–6. Lizando “Hikarii” Almeida and Ricardo “TheNewbie” Oliveira. Adapted under <a href=\"https://creativecommons.org/licenses/by-nc-sa/2.5/br/\">CC BY-NC-SA 2.5 BR</a>.</p>"
     },
-    "flags": {"sns-supplemental-hijutsu": {"clan": "Iburi", "category": "Restricted Aptitudes", "level": 1}}
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Iburi",
+        "category": "Restricted Aptitudes",
+        "level": 1
+      }
+    }
   },
   {
     "name": "Suffocation",
@@ -26,7 +38,13 @@
       "powerPoints": 0,
       "descricao": "<p>Iburiton 6 effect. Requires Mist Body 2 and active Intangibility. Full Action, range equal to your movement, Concentration. Roll Melee Combat against the target's defense without close-combat penalty. On hit, enter the target and deal Spirit damage multiplied by the 2d8 damage degree, ignoring Hardness. You cannot be targeted while inside. At the start of each of the target's turns, it makes a free Vigor test at standard power difficulty −2, decreasing by 1 per affected turn. Failure repeats the damage with a new degree roll. Success expels you adjacent, ends Intangibility and prevents that turn's damage.</p><p>Source: <em>Iburi Clan Revised</em>, p. 7. Lizando “Hikarii” Almeida and Ricardo “TheNewbie” Oliveira. <a href=\"https://creativecommons.org/licenses/by-nc-sa/2.5/br/\">CC BY-NC-SA 2.5 BR</a>.</p>"
     },
-    "flags": {"sns-supplemental-hijutsu": {"clan": "Iburi", "category": "Restricted Effects", "level": 6}}
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Iburi",
+        "category": "Restricted Effects",
+        "level": 6
+      }
+    }
   },
   {
     "name": "Possession",
@@ -35,7 +53,13 @@
       "powerPoints": 0,
       "descricao": "<p>Iburiton 8 effect. Requires Suffocation and Mist Body 2. Full Action, range equal to your movement, Concentration. Roll Melee Combat without the close-combat penalty. On a hit, resolve control as Shintenshin with these changes: you are inside the target and protected, the target resists with Vigor at standard power difficulty −4, and you do not share the target's damage or harmful conditions. When the target takes damage, pass a Concentration test to stay inside. If expelled, take fixed damage equal to twice NC. The level-10 evolution changes the resistance modifier to −2.</p><p>Source: <em>Iburi Clan Revised</em>, pp. 7–8. Lizando “Hikarii” Almeida and Ricardo “TheNewbie” Oliveira. <a href=\"https://creativecommons.org/licenses/by-nc-sa/2.5/br/\">CC BY-NC-SA 2.5 BR</a>.</p>"
     },
-    "flags": {"sns-supplemental-hijutsu": {"clan": "Iburi", "category": "Restricted Effects", "level": 8}}
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Iburi",
+        "category": "Restricted Effects",
+        "level": 8
+      }
+    }
   },
   {
     "name": "Misuto Bunshin (Mist Clone)",
@@ -45,7 +69,12 @@
       "custo": "1 Chakra per clone",
       "descricao": "<p>Requires Clone and Mist (Iburiton). Standard Action, Personal, Continuous, 1 Chakra per clone. Follow the Clone aptitude, with no accuracy penalty to Melee Combat, Ranged Combat or Dodge. Your Iburiton effects can originate from a mist clone. Mist clones can use Mist Body benefits without Chakra cost. A clone can disperse into existing mist to add 10 m to its diameter, even as it is destroyed. A True Clone can use your Suffocation at your Chakra expense, without the Partner Rule damage penalty for starting or maintaining it. Expulsion destroys that clone.</p><p>Source: <em>Iburi Clan Revised</em>, p. 8. Lizando “Hikarii” Almeida and Ricardo “TheNewbie” Oliveira. <a href=\"https://creativecommons.org/licenses/by-nc-sa/2.5/br/\">CC BY-NC-SA 2.5 BR</a>.</p>"
     },
-    "flags": {"sns-supplemental-hijutsu": {"clan": "Iburi", "category": "Restricted Techniques"}}
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Iburi",
+        "category": "Restricted Techniques"
+      }
+    }
   },
   {
     "name": "Tenrō (Heavenly Prison)",
@@ -57,6 +86,504 @@
       "custoChakra": 4,
       "descricao": "<p><strong>Prerequisites:</strong> Fire Release training and GM approval. Standard Action, touch, 4 Chakra. The target makes the standard power resistance check. On a failure it is branded for the scene. You can maintain one brand at a time. Full immersion suppresses it while underwater. Suitable seal removal uses the standard resistance procedure.</p><p><strong>Level 1:</strong> −1 accuracy on chakra-dependent powers. <strong>Level 2:</strong> −2 accuracy. Once per round when the target attempts a chakra-dependent power, you may react for 2 Chakra. On a failed resistance check, interrupt the power and its cost stays spent.</p><p><strong>Level 3:</strong> Designate a boundary within 30 m when applying the seal. Once per round, react when the target willingly crosses it, spending 3 Chakra for 4 fire damage on failed resistance or 2 on success. The optional Controlled Ignition uses a Standard Action at 30 m for the same cost and damage and cannot combine with boundary ignition in the same round.</p><p><strong>Level 4:</strong> Standard Action and 5 Chakra to create a 4-fire-damage melee blade for the scene. Once per round, spend 2 Chakra after hitting your branded target for +2 fire damage. <strong>Level 5:</strong> Complete Action, touch and 8 Chakra to replace the brand on failed resistance. The penalty becomes −3 and Chakra Interference costs no Chakra once per round. It still allows resistance.</p><p>Source: <em>Tenrō — Heavenly Prison</em>, fan-made Hijutsu supplement, p. 1.</p>"
     },
-    "flags": {"sns-supplemental-hijutsu": {"hijutsu": "Tenrō", "groupType": "Hijutsu", "category": "Restricted Powers", "level": 1}}
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "hijutsu": "Tenrō",
+        "groupType": "Hijutsu",
+        "category": "Restricted Powers",
+        "level": 1
+      }
+    }
+  },
+  {
+    "name": "Hachiton (Beeswax Release)",
+    "type": "poder",
+    "system": {
+      "descricao": "<p>Prerequisites: Kamizuru clan</p><p>Range 10 m + 2 m per Spirit; dimensions up to 1 m per Spirit. Add +1 resistance difficulty and +1 creation Hardness. Allows all ordinary Ninpou effects, Bee Clones and Rock Beehive. Grants Doton 1 and Suiton 1. The Cannon provision uses the Suiton level. Element purchases are limited to these three elements.</p><p>Source: Kamizuru Clan Revised, printed pp. 2–3. Read the full supplement in the Foundry Journal.</p>",
+      "elemento": "Beeswax",
+      "tipo": "Restricted Power",
+      "nivelUsado": 1
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Kamizuru",
+        "category": "Restricted Powers",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Bee Kuchiyose",
+    "type": "poder",
+    "system": {
+      "descricao": "<p>Prerequisites: Kamizuru clan; Spirit or Intelligence 6</p><p>Choose an individual bee or a combat swarm of up to 50. Two swarms lower the maximum summon NC by 2. A swarm starts Medium and can be Large at NC 12 or Huge at NC 14. Bee Kuchiyose 8 unlocks a Huge giant bee. Bees have Hachiton and a piercing sting. See the source for the summon profile, Venomous Stingers and Thousand Bee Stings.</p><p>Source: Kamizuru Clan Revised, printed pp. 3–5. Read the full supplement in the Foundry Journal.</p>",
+      "tipo": "Restricted Power",
+      "nivelUsado": 1
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Kamizuru",
+        "category": "Restricted Powers",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Beeswax",
+    "type": "aptidao",
+    "system": {
+      "descricao": "<p>Prerequisites: Hachiton 6</p><p>On a hit with Hachiton, creatures in the affected area make a Stamina test at standard power difficulty −2 or become Prevented for one turn.</p><p>Source: Kamizuru Clan Revised, printed pp. 1. Read the full supplement in the Foundry Journal.</p>",
+      "preRequisito": "Hachiton 6"
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Kamizuru",
+        "category": "Restricted Aptitudes",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Beekeeper",
+    "type": "aptidao",
+    "system": {
+      "descricao": "<p>Prerequisites: Bee Kuchiyose 5</p><p>Extract up to five doses of bee venom. Taking up to 20 doses disables the bees’ venom application for that day.</p><p>Source: Kamizuru Clan Revised, printed pp. 1–2. Read the full supplement in the Foundry Journal.</p>",
+      "preRequisito": "Bee Kuchiyose 5"
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Kamizuru",
+        "category": "Restricted Aptitudes",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Bee Clones",
+    "type": "elemento",
+    "system": {
+      "descricao": "<p>Prerequisites: Bee Kuchiyose 2</p><p>Movement Action, Concentration. Double the swarm’s numbers and raise its NC by 1. The level-6 evolution raises its NC by 2 instead.</p><p>Source: Kamizuru Clan Revised, printed pp. 2. Read the full supplement in the Foundry Journal.</p>",
+      "powerPoints": 0
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Kamizuru",
+        "category": "Restricted Effects",
+        "level": 3
+      }
+    }
+  },
+  {
+    "name": "Rock Beehive",
+    "type": "elemento",
+    "system": {
+      "descricao": "<p>Prerequisites: Bee Summoning 8 and Barrier 6</p><p>Movement Action, 5 m + 1 m per Spirit, permanent. Create a Huge hive. Follow the hive’s separate Chakra and d8 procedure to summon one swarm at a time through it.</p><p>Source: Kamizuru Clan Revised, printed pp. 2–3. Read the full supplement in the Foundry Journal.</p>",
+      "powerPoints": 0
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Kamizuru",
+        "category": "Restricted Effects",
+        "level": 8
+      }
+    }
+  },
+  {
+    "name": "Beeswax Clone",
+    "type": "elemento",
+    "system": {
+      "descricao": "<p>Prerequisites: Clone and Hachiton 1</p><p>Standard Action, personal, continuous, 1 Chakra per clone. Destroyed clones burst in a 5 m radius. Check Agility against 7 + your Spirit or become Blocked. Strength or Escape at the same difficulty can remove it. Residual wax slows movement.</p><p>Source: Kamizuru Clan Revised, printed pp. 4. Read the full supplement in the Foundry Journal.</p>",
+      "powerPoints": 0
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Kamizuru",
+        "category": "Restricted Techniques",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Honeybee Technique",
+    "type": "elemento",
+    "system": {
+      "descricao": "<p>Prerequisites: Domain Hachiton, Bee Clones 3 and Bee Summoning 1</p><p>Instantaneous Reaction, 2 Chakra. A defeated summon disperses as wax in an area with diameter equal to its Spirit. Agility against 7 + summon Spirit avoids becoming Blocked. Use Strength or Escape at the same difficulty to break free.</p><p>Source: Kamizuru Clan Revised, printed pp. 4–5. Read the full supplement in the Foundry Journal.</p>",
+      "powerPoints": 0
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Kamizuru",
+        "category": "Restricted Techniques",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Bee Bomb Technique",
+    "type": "elemento",
+    "system": {
+      "descricao": "<p>Prerequisites: Bee Kuchiyose 2</p><p>Standard Action, long range, instantaneous. Damage is twice the Bee Summoning level. Spend Chakra equal to half the summon’s NC.</p><p>Source: Kamizuru Clan Revised, printed pp. 5. Read the full supplement in the Foundry Journal.</p>",
+      "powerPoints": 0
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Kamizuru",
+        "category": "Restricted Techniques",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Deiton (Mud Release)",
+    "type": "poder",
+    "system": {
+      "descricao": "<p>Prerequisites: Deiton bloodline</p><p>Fuses Suiton and Doton. Range 10 m + 2 m per Spirit; dimensions up to 2 m per Spirit. Add +1 resistance difficulty and +1 creation Hardness. Grants Suiton and Doton 1. Other elements are excluded. See the permitted effect list and the separate Cannon rule in the supplement.</p><p>Source: Deiton — Mud Release, printed pp. 1–3. Read the full supplement in the Foundry Journal.</p>",
+      "elemento": "Mud",
+      "tipo": "Restricted Power",
+      "nivelUsado": 1
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "kekkeiGenkai": "Deiton — Mud Release",
+        "groupType": "Kekkei Genkai",
+        "group": "Deiton — Mud Release",
+        "category": "Restricted Powers",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Harden",
+    "type": "aptidao",
+    "system": {
+      "descricao": "<p>Prerequisites: Deiton 5</p><p>Adds +1 creation Hardness and expands Deiton’s available effects. Deiton structures become continuous until the scene ends. Hits can apply one Mud Point per turn, up to three. Use a Movement Action to spend them on Rigidity, Corrosion or Muck on the Face. At Deiton 7, spend 3 Chakra to harden mud on all applicable targets.</p><p>Source: Deiton — Mud Release, printed pp. 1–2. Read the full supplement in the Foundry Journal.</p>",
+      "preRequisito": "Deiton 5"
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "kekkeiGenkai": "Deiton — Mud Release",
+        "groupType": "Kekkei Genkai",
+        "group": "Deiton — Mud Release",
+        "category": "Restricted Aptitudes",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Mud Dragon Bomb",
+    "type": "elemento",
+    "system": {
+      "descricao": "<p>Standard Action, line, normal power damage. Targets test Fortitude at standard difficulty −2 or are pushed 2 m and slowed for two turns. The level-5 evolution slows hit targets for three turns. At level 7, consume a target’s Mud Points for +1 base damage each, up to +3. This use does not apply new points.</p><p>Source: Deiton — Mud Release, printed pp. 2–3. Read the full supplement in the Foundry Journal.</p>",
+      "powerPoints": 0
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "kekkeiGenkai": "Deiton — Mud Release",
+        "groupType": "Kekkei Genkai",
+        "group": "Deiton — Mud Release",
+        "category": "Restricted Effects",
+        "level": 3
+      }
+    }
+  },
+  {
+    "name": "Great Mud River",
+    "type": "elemento",
+    "system": {
+      "descricao": "<p>Standard Action, wave, normal power damage. Targets hit test Fortitude at standard difficulty −2 to avoid being pushed. See the supplement for compartment coating and cleanup.</p><p>Source: Deiton — Mud Release, printed pp. 3. Read the full supplement in the Foundry Journal.</p>",
+      "powerPoints": 0
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "kekkeiGenkai": "Deiton — Mud Release",
+        "groupType": "Kekkei Genkai",
+        "group": "Deiton — Mud Release",
+        "category": "Restricted Effects",
+        "level": 5
+      }
+    }
+  },
+  {
+    "name": "Great Mud Wall",
+    "type": "elemento",
+    "system": {
+      "descricao": "<p>Prerequisites: Harden and Barrier</p><p>Movement Action, 5 m, scene duration. Costs half Spirit in Chakra and grants a +2 Hardness bonus. Defensive use requires an LM +2 test and cannot stop adjacent attacks. At level 8 you can restore Hardness by touch as a Standard Action, and at level 10 this becomes a Movement Action.</p><p>Source: Deiton — Mud Release, printed pp. 3–5. Read the full supplement in the Foundry Journal.</p>",
+      "powerPoints": 0
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "kekkeiGenkai": "Deiton — Mud Release",
+        "groupType": "Kekkei Genkai",
+        "group": "Deiton — Mud Release",
+        "category": "Restricted Effects",
+        "level": 6
+      }
+    }
+  },
+  {
+    "name": "Doro Ningyou (Mud Dolls)",
+    "type": "elemento",
+    "system": {
+      "descricao": "<p>Prerequisites: Clone and Deiton 1</p><p>Standard Action, personal, continuous, 1 Chakra each. Each clone has one-fifth of your Vitality and avoids the printed Grab penalty. With Harden, you can disperse a clone that has grabbed a target to apply one Mud Point.</p><p>Source: Deiton — Mud Release, printed pp. 5. Read the full supplement in the Foundry Journal.</p>",
+      "powerPoints": 0
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "kekkeiGenkai": "Deiton — Mud Release",
+        "groupType": "Kekkei Genkai",
+        "group": "Deiton — Mud Release",
+        "category": "Restricted Techniques",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Id",
+    "type": "poder",
+    "system": {
+      "descricao": "<p>Prerequisites: Kurama clan; Intelligence 6; Fascinate, Mirage and Deep Illusion</p><p>Choose one permanent Id manifestation. Force uses Phantom Magen effects, Control uses Compulsion, and Despair uses Affliction, in addition to applicable Id effects. Usual action is Standard and Chakra equals the effect level. The full rules cover mental illusion resistance, the two-dice difficulty-9 control test, repeat immunity, and Mental Stability at Intelligence 16.</p><p>Source: Kurama Clan Revised, printed pp. 2–7. Read the full supplement in the Foundry Journal.</p>",
+      "tipo": "Restricted Power",
+      "nivelUsado": 1
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Kurama",
+        "category": "Restricted Powers",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Materialization",
+    "type": "aptidao",
+    "system": {
+      "descricao": "<p>Prerequisites: Id 2</p><p>When using Mirage, pay extra Chakra up to your Id level to produce a Free Creation of a basic element, using that element’s ordinary Ninpou rules.</p><p>Source: Kurama Clan Revised, printed pp. 1–2. Read the full supplement in the Foundry Journal.</p>",
+      "preRequisito": "Id 2"
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Kurama",
+        "category": "Restricted Aptitudes",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Artistic Expression",
+    "type": "aptidao",
+    "system": {
+      "descricao": "<p>Prerequisites: Id 6 and Arts 12</p><p>Prepare a visible physical artwork as an illusion trap over ten minutes. Store a qualifying Id Compulsion or Affliction through level 8 within the NC limit, paying the technique’s cost +1. See the source for activation, resistance, and detection.</p><p>Source: Kurama Clan Revised, printed pp. 2. Read the full supplement in the Foundry Journal.</p>",
+      "preRequisito": "Id 6 and Arts 12"
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Kurama",
+        "category": "Restricted Aptitudes",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Ephemeral Weapons",
+    "type": "elemento",
+    "system": {
+      "descricao": "<p>Phantom; Partial Action, personal, continuous, 1 Chakra. Manifest natural weapons that deal lethal unarmed damage. See the source for Intelligence-based damage and level scaling.</p><p>Source: Kurama Clan Revised, printed pp. 5–6. Read the full supplement in the Foundry Journal.</p>",
+      "powerPoints": 0
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Kurama",
+        "category": "Restricted Effects",
+        "level": 1
+      }
+    }
+  },
+  {
+    "name": "Illusory Combatant",
+    "type": "elemento",
+    "system": {
+      "descricao": "<p>Phantom; Movement Action, personal, sustained, 2 Chakra. Grants Fighter benefits. Pay 2 additional Chakra on sustaining it for a maneuver aptitude until turn end. See the level-5 evolution in the source.</p><p>Source: Kurama Clan Revised, printed pp. 7. Read the full supplement in the Foundry Journal.</p>",
+      "powerPoints": 0
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Kurama",
+        "category": "Restricted Effects",
+        "level": 2
+      }
+    }
+  },
+  {
+    "name": "False Speed",
+    "type": "elemento",
+    "system": {
+      "descricao": "<p>Prerequisites: False Velocity (Magen)</p><p>Phantom; Standard Action, personal, sustained, 3 Chakra. Improves False Velocity and waives the technique’s feint Chakra cost. The level-8 evolution makes it continuous and grants Accelerated.</p><p>Source: Kurama Clan Revised, printed pp. 7. Read the full supplement in the Foundry Journal.</p>",
+      "powerPoints": 0
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Kurama",
+        "category": "Restricted Effects",
+        "level": 6
+      }
+    }
+  },
+  {
+    "name": "Akagan",
+    "type": "aptidao",
+    "system": {
+      "descricao": "<p>Prerequisites: Tensai route: Perception 8 and Intuition. Hard Work route: Perception 4 and Intuition.</p><p>Select the Tensai special-aptitude route or the Hard Work Hijutsu route. Active Akagan reads chakra signatures, sees chakra and through chakra creations, and provides the source’s movement-reading and surprise protections. Basic range is 10 m + 2 m per Tracking level. Tracking 5 permits concentration to double it.</p><p>Source: Akagan Revised, printed pp. 5–6. Read the full supplement in the Foundry Journal.</p>",
+      "preRequisito": "Tensai route: Perception 8 and Intuition. Hard Work route: Perception 4 and Intuition."
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "kekkeiGenkai": "Akagan Revised",
+        "groupType": "Kekkei Genkai",
+        "group": "Akagan Revised",
+        "category": "Restricted Aptitudes",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Akagan 2",
+    "type": "aptidao",
+    "system": {
+      "descricao": "<p>Prerequisites: Akagan and Greater Resistance: Vigor. Perception 10 on the Tensai route, or 6 on the Hard Work route.</p><p>Purchase Akagan again after qualifying. Adds emotional readings, vitality checks, Chakra transfer with escalating fatigue consequences, and access to Chakra Ghosts.</p><p>Source: Akagan Revised, printed pp. 6–7. Read the full supplement in the Foundry Journal.</p>",
+      "preRequisito": "Akagan and Greater Resistance: Vigor. Perception 10 on the Tensai route, or 6 on the Hard Work route."
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "kekkeiGenkai": "Akagan Revised",
+        "groupType": "Kekkei Genkai",
+        "group": "Akagan Revised",
+        "category": "Restricted Aptitudes",
+        "level": 2
+      }
+    }
+  },
+  {
+    "name": "Chakra Ghosts",
+    "type": "elemento",
+    "system": {
+      "descricao": "<p>Prerequisites: Akagan 2</p><p>Partial Action, personal, sustained, 5 Chakra. Creates chakra mirages that give Total Camouflage against active dōjutsu or chakra-dependent sensing. See the supplement for its other uses.</p><p>Source: Akagan Revised, printed pp. 7. Read the full supplement in the Foundry Journal.</p>",
+      "custoChakra": 5,
+      "powerPoints": 0
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "kekkeiGenkai": "Akagan Revised",
+        "groupType": "Kekkei Genkai",
+        "group": "Akagan Revised",
+        "category": "Restricted Techniques",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Three-Point Kunai Training",
+    "type": "aptidao",
+    "system": {
+      "descricao": "<p>Prerequisites: Namikaze clan; Intelligence 8</p><p>Gains Use Weapon for the Three-Point Kunai, Quick Withdrawal and Blind Spot. The weapon’s damage uses Intelligence and increases to +3 at Intelligence 10 and +4 at Intelligence 12. The weapon can be Energized.</p><p>Source: Namikaze Clan Homebrew, printed pp. 2–3. Read the full supplement in the Foundry Journal.</p>",
+      "preRequisito": "Namikaze clan; Intelligence 8"
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Namikaze",
+        "category": "Restricted Aptitudes",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Double Chakra Rotation",
+    "type": "aptidao",
+    "system": {
+      "descricao": "<p>Prerequisites: Namikaze clan; Intelligence 4</p><p>Choose at character creation. Reduces the basic Rasengan Spirit prerequisite by 2 and grants +2 resistance against genjutsu.</p><p>Source: Namikaze Clan Homebrew, printed pp. 3. Read the full supplement in the Foundry Journal.</p>",
+      "preRequisito": "Namikaze clan; Intelligence 4"
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Namikaze",
+        "category": "Restricted Aptitudes",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Spiral Core",
+    "type": "aptidao",
+    "system": {
+      "descricao": "<p>Prerequisites: Double Chakra Rotation and Intelligence 6</p><p>Allows purchase of the Namikaze version of Versatility, pairing Fuuinjutsu with Rasengan.</p><p>Source: Namikaze Clan Homebrew, printed pp. 3. Read the full supplement in the Foundry Journal.</p>",
+      "preRequisito": "Double Chakra Rotation and Intelligence 6"
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Namikaze",
+        "category": "Restricted Aptitudes",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Versatility (Namikaze)",
+    "type": "poder",
+    "system": {
+      "descricao": "<p>Prerequisites: Spiral Core</p><p>Use the standard Tensai Versatility progression with Fuuinjutsu and Rasengan as the paired powers. Consult the core Versatility rules for advancement.</p><p>Source: Namikaze Clan Homebrew, printed pp. 3. Read the full supplement in the Foundry Journal.</p>",
+      "tipo": "Restricted Power",
+      "nivelUsado": 1
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Namikaze",
+        "category": "Restricted Powers",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Yellow Lightning",
+    "type": "aptidao",
+    "system": {
+      "descricao": "<p>Prerequisites: Fuuinjutsu 6 and Intelligence 12</p><p>Uses one of the two Tensai special aptitude choices and grants initial Thunder God access. Follow the normal Tensai requirements for later evolutions.</p><p>Source: Namikaze Clan Homebrew, printed pp. 4. Read the full supplement in the Foundry Journal.</p>",
+      "preRequisito": "Fuuinjutsu 6 and Intelligence 12"
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Namikaze",
+        "category": "Restricted Aptitudes",
+        "level": null
+      }
+    }
+  },
+  {
+    "name": "Resonance",
+    "type": "elemento",
+    "system": {
+      "powerPoints": 0,
+      "descricao": "<p>Compulsion. Standard Action at normal Id range. Deal 1 fixed damage per Id level to targets under your Fascinate or Compulsion. While sustained, repeat as a Standard Action at no Chakra cost against the same targets. Control Beast deals 2 fixed damage per level and uses long range (15 m + 3 m per Intelligence).</p><p>Source: Kurama Clan Revised, printed pp. 6–7.</p>"
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Kurama",
+        "category": "Restricted Effects",
+        "level": 1
+      }
+    }
+  },
+  {
+    "name": "Torture",
+    "type": "elemento",
+    "system": {
+      "powerPoints": 0,
+      "descricao": "<p>Affliction. Immediately after a target fails against your Fascinate or Affliction, use a Movement Action to deal 1 base damage per Id level and roll 2d8 for damage degree. Each use requires a new illusion. Despair Beast doubles base damage and changes the action to Partial.</p><p>Source: Kurama Clan Revised, printed pp. 6–7.</p>"
+    },
+    "flags": {
+      "sns-supplemental-hijutsu": {
+        "clan": "Kurama",
+        "category": "Restricted Effects",
+        "level": 1
+      }
+    }
   }
 ]
