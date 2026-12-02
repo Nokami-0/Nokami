@@ -20,13 +20,19 @@ function hasUnlimitedResources(actor) {
 
 function powerPoolRow(item, isSummon) {
   const {id, name, img, system} = item;
-  const purchased = system.powerPoints;
+  const metadata = item.getFlag('shini-no-sho-altered', 'hierarchy');
+  const included = ['Effects', 'Techniques', 'Rules'].includes(metadata?.kind);
   const legacyLevel = Number(item.type === 'poder' ? system.nivelUsado : system.nivel);
-  const legacyCost = isSummon
-    ? Math.max(0, Number.isFinite(legacyLevel) ? legacyLevel : 0)
-    : item.type === 'poder' ? 1 : 0;
-  const powerPoints = Number.isSafeInteger(purchased) && purchased >= 0 ? purchased : legacyCost;
-  return {id, name, img, system, powerPoints};
+  const legacyCost = included ? 0
+    : (isSummon || item.type === 'elemento') && Number.isSafeInteger(legacyLevel) && legacyLevel > 0
+      ? legacyLevel
+      : item.type === 'poder' || ['Powers', 'Power Rules'].includes(metadata?.kind) ? 1 : 0;
+  const purchasedLevel = Number.isSafeInteger(system.purchasedLevel) && system.purchasedLevel > 0
+    ? system.purchasedLevel : null;
+  const override = system.powerPoints;
+  const powerPoints = Number.isSafeInteger(override) && override >= 0
+    ? override : purchasedLevel ?? legacyCost;
+  return {id, name, img, system, powerPoints, purchasedLevel: purchasedLevel ?? (included ? null : powerPoints)};
 }
 
 const BaseActorSheet = foundry.appv1?.sheets?.ActorSheet ?? globalThis.ActorSheet;

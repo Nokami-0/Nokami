@@ -12,7 +12,9 @@ export class ShinobiItemSheet extends BaseItemSheet {
   get template() { return `systems/shini-no-sho-altered/templates/item-sheet.hbs`; }
 
   async _updateObject(event, formData) {
-    if (formData['system.powerPoints'] === '') formData['system.powerPoints'] = null;
+    for (const field of ['system.powerPoints', 'system.purchasedLevel']) {
+      if (formData[field] === '') formData[field] = null;
+    }
     return super._updateObject(event, formData);
   }
 

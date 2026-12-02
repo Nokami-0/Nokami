@@ -78,3 +78,26 @@ test('summon power pool keeps legacy level accounting and supports explicit cost
  a.items[1].system.powerPoints=null;
  assert.equal((await sheet.getData({})).evolucao.poderes,-4);
 });
+
+test('purchased Ninpou and Hijutsu levels share a pool and included effects cost zero', async () => {
+ const a=actor();
+ const item=(id,type,kind,system)=>({
+  id,name:id,type,system,getFlag:(_scope,key)=>key==='hierarchy'?{kind}:undefined
+ });
+ a.items=[
+  item('Katon','elemento','Power Rules',{nivel:'1',purchasedLevel:3,nivelUsado:1}),
+  item('Fire Orb','elemento','Effects',{nivel:'2',nivelUsado:2}),
+  item('Iburiton','poder','Powers',{purchasedLevel:2,nivelUsado:1}),
+  item('Mist Clone','poder','Techniques',{nivelUsado:1}),
+  item('Legacy Suiton','elemento',undefined,{nivel:'2'})
+ ];
+ const c=await runtime(current,a).getData({});
+ assert.equal(c.evolucao.poderesGastos,7);
+ assert.equal(c.evolucao.poderes,-3);
+ assert.equal(c.elementos.find(row=>row.name==='Fire Orb').powerPoints,0);
+ assert.equal(c.poderes.find(row=>row.name==='Mist Clone').powerPoints,0);
+ for(const helper of ['checked','selectOptions','editor']) H.registerHelper(helper,()=> '');
+ const html=H.compile(fs.readFileSync(root+'/templates/actor-sheet.hbs','utf8'))(c);
+ const powerTable=html.split('POWERS (Ninpou / Jutsu / Hijutsu)')[1].split('</table>')[0];
+ for(const owned of a.items) assert.ok(powerTable.includes(owned.name),owned.name);
+});

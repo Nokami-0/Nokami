@@ -47,10 +47,13 @@
       <!-- Esta "caixa de proteção" trata do layout sem interferir com o Foundry -->
       <div style="display: flex; flex-direction: column; gap: 15px; height: 100%;">
         {{#if (or isPoder isElement)}}
-        <label>POWER POINTS SPENT
+        <label>PURCHASED LEVEL
+          <input type="number" name="system.purchasedLevel" min="1" step="1" value="{{system.purchasedLevel}}"/>
+        </label>
+        <label>POWER POINTS OVERRIDE
           <input type="number" name="system.powerPoints" min="0" step="1" value="{{system.powerPoints}}" placeholder="Default"/>
         </label>
-        <small>Enter the total points invested in this power. Increase it when you buy upgrades. Enter 0 for an effect already paid for by its parent power. Leave blank to use the default. Casting level and Chakra cost are separate.</small>
+        <small>Each purchased level spends 1 Power Point. Leave the override blank for normal pricing. For an included effect, leave the purchased level blank. Casting level and Chakra cost are separate.</small>
         {{/if}}
 
         {{#if isPoder}}

@@ -45,7 +45,7 @@ function metaFor(raw,file,scope){
  }
  const cat=String(flags.category||raw.category||'').toLowerCase();
  const type=String(raw.type||'').toLowerCase();
- const kind=/\bskill|perícia|pericia/.test(cat)?'Skills':type==='aptidao'||/aptitude|abilit/.test(cat)?'Aptitudes':/technique|jutsu|effect|mode/.test(cat)||type==='elemento'?'Techniques':type==='poder'||/power/.test(cat)?'Powers':'Other Abilities';
+ const kind=/\bskill|perícia|pericia/.test(cat)?'Skills':type==='aptidao'||/aptitude|abilit/.test(cat)?'Aptitudes':type==='poder'&&/power/.test(cat)?'Powers':/technique|jutsu|effect|mode/.test(cat)||type==='elemento'?'Techniques':type==='poder'||/power/.test(cat)?'Powers':'Other Abilities';
  const explicit=flags.level??raw.system?.nivel??raw.system?.nivelPoder;
  const level=explicit!==undefined&&explicit!==null&&String(explicit).trim()!==''&&Number.isInteger(Number(explicit))&&Number(explicit)>0?Number(explicit):null;
  return {family,owner,kind,level,category:raw.category,associations:{clan,hijutsu,kekkeiGenkai:kekkei,kinjutsu,group},restriction:clean(flags.classification||flags.groupType)};
