@@ -24,6 +24,9 @@
       "descricao": "<p>Passive. Fuuton damage is doubled. Halve non-energized physical strike damage except Ninpou-derived powers. At 0 Chakra, a gale or Fuuton strike drops you to 0 Vitality. A second strike or another round in the gale kills you. Escape a physical restraint without a test as a Standard Action, or a Partial Action with Slender Body or Accelerated Technique.</p><p>Rank 2 adds Intangibility (Standard Action, 3 Chakra, up to 5 rounds per combat or 10 minutes per scene, increased to 10 rounds or 2 hours at Spirit 16). While dispersed, you may speak and use Suffocation or Possession. Intangible Defense uses a Partial Action and half Spirit in Chakra with an LM +2 test and is unavailable against Fuuton. Low Density costs 2 Chakra and a Partial Action and grants Winged and Flight equal to Spirit for the scene.</p><p>Source: <em>Iburi Clan Revised</em>, printed pp. 5–6. Lizando “Hikarii” Almeida and Ricardo “TheNewbie” Oliveira. Adapted under <a href=\"https://creativecommons.org/licenses/by-nc-sa/2.5/br/\">CC BY-NC-SA 2.5 BR</a>.</p>"
     },
     "flags": {
+      "shini-no-sho-altered": {
+        "freeAptitudeChoice": true
+      },
       "sns-supplemental-hijutsu": {
         "clan": "Iburi",
         "category": "Restricted Aptitudes",
@@ -361,6 +364,9 @@
       "preRequisito": "Id 2"
     },
     "flags": {
+      "shini-no-sho-altered": {
+        "freeAptitudeChoice": true
+      },
       "sns-supplemental-hijutsu": {
         "clan": "Kurama",
         "category": "Restricted Aptitudes",
@@ -503,6 +509,9 @@
       "preRequisito": "Namikaze clan; Intelligence 4"
     },
     "flags": {
+      "shini-no-sho-altered": {
+        "freeAptitudeChoice": true
+      },
       "sns-supplemental-hijutsu": {
         "clan": "Namikaze",
         "category": "Limited Abilities",

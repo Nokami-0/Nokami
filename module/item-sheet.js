@@ -24,6 +24,8 @@ export class ShinobiItemSheet extends BaseItemSheet {
     
     context.isPoder = context.item.type === "poder";
     context.isAptidao = context.item.type === "aptidao";
+    context.canChooseFreeAptitude = context.isAptidao &&
+      context.item.flags?.["shini-no-sho-altered"]?.freeAptitudeChoice === true;
     context.isEquipamento = context.item.type === "equipamento";
     context.isEquipment = context.isEquipamento;
     context.isElemento = context.item.type === "elemento";

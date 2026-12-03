@@ -92,6 +92,12 @@ test('Aptitudes opens six searchable category lists from bundled data', async ()
   }
   categories.val('Combat Aptitudes').events.change();
   assert.match(elements.get('.sns-ability-results').markup, /Ambidexterity/);
+  const search = elements.get('[name="query"]');
+  search.val('Iron Fist').events.input();
+  assert.match(elements.get('.sns-ability-results').markup, /Add as free aptitude/);
+  search.val('Ambidexterity').events.input();
+  assert.doesNotMatch(elements.get('.sns-ability-results').markup, /Add as free aptitude/);
+  search.val('').events.input();
   categories.val('Shinobi Aptitudes').events.change();
   assert.match(elements.get('.sns-ability-results').markup, /Fascinate/);
   categories.val('Special Aptitudes').events.change();

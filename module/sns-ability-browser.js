@@ -96,7 +96,10 @@ export async function openSnsAbilityBrowser(actor, techniquesOnly=false, hijutsu
     try{const data=x.doc ? foundry.utils.deepClone(x.doc) : (await x.pack.getDocument(x.id))?.toObject();
      if(!data)throw Error('Item not found');
      const flags=data.flags?.[SYS];
-     if(data.type==='aptidao'&&x.freeChoice)data.system.gratuita=ev.currentTarget.dataset.free==='true';
+     if(data.type==='aptidao'&&x.freeChoice){
+      flags.freeAptitudeChoice=true;
+      data.system.gratuita=ev.currentTarget.dataset.free==='true';
+     }
      const existing=actor.items.some(i=>(isMagenPower(data)&&isMagenPower(i))||(flags?.restrictedUid?.startsWith('Magen:prerequisite:')&&i.type==='aptidao'&&i.name?.trim().toLowerCase()===data.name.toLowerCase())||['compendiumUid','restrictedUid'].some(key=>flags?.[key]&&i.getFlag(SYS,key)===flags[key]));
      if(existing){ui.notifications.warn('This exact compendium ability is already on the character.');return;}
      delete data._id;delete data.folder;
