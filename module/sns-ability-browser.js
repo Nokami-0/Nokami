@@ -1,30 +1,40 @@
+import { isMagenPower, loadMagenCatalog } from "./magen.js";
+import { restrictedEntries } from "./restricted-powers.js";
 import { loadRestrictedAbilityCatalog } from "./sns-compendiums.js";
 
 /* Character-sheet browser for source-labeled clan/Hijutsu compendium entries. */
 const SYS='shini-no-sho-altered';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-export async function openSnsAbilityBrowser(actor, techniquesOnly=false, hijutsuOnly=false){
+export async function openSnsAbilityBrowser(actor, techniquesOnly=false, hijutsuOnly=false, owner=null){
  const packs=game.packs.filter(p=>p.metadata?.type==='Item'&&p.collection.startsWith('world.sns-')&&p.visible!==false);
  const entries=[];
  const indexedUids=new Set();
- const include=(meta,type)=>meta&&(
+ const include=(meta,type)=>meta&&(!owner||owner===meta.owner)&&(
   hijutsuOnly ? type==='poder'&&['Clan','Hijutsu','Kekkei Genkai','Kinjutsu'].includes(meta.family) :
   !techniquesOnly||['Basic Jutsu','General Powers','Common Ninpou','Fuuinjutsu','Iryou Ninjutsu'].includes(meta.family)||meta.kind==='Techniques'
  );
  try {
   for(const pack of packs){
-   const index=await pack.getIndex({fields:[`flags.${SYS}.hierarchy`,`flags.${SYS}.compendiumUid`]});
+   const index=await pack.getIndex({fields:[`flags.${SYS}.hierarchy`,`flags.${SYS}.compendiumUid`,`flags.${SYS}.restrictedUid`,`flags.${SYS}.restrictedReference`]});
    for(const row of index){
     const flags=row.flags?.[SYS];
-    if(!include(flags?.hierarchy,row.type))continue;
-    if(flags.compendiumUid)indexedUids.add(flags.compendiumUid);
+    if(!include(flags?.hierarchy,row.type)||isMagenPower(row)||(owner==='Magen'&&flags.restrictedReference))continue;
+    for(const uid of [flags.compendiumUid,flags.restrictedUid])if(uid)indexedUids.add(uid);
     entries.push({pack,id:row._id,name:row.name,meta:flags.hierarchy});
    }
   }
-  for(const doc of await loadRestrictedAbilityCatalog()){
+  const bundled = await loadRestrictedAbilityCatalog();
+  for(const doc of bundled){
    const flags=doc.flags[SYS];
    if(!indexedUids.has(flags.compendiumUid)&&include(flags.hierarchy,doc.type)){
     entries.push({doc,name:doc.name,meta:flags.hierarchy});
+   }
+  }
+  if(!techniquesOnly&&!hijutsuOnly&&(!owner||owner==='Magen')){
+   for(const {doc,key} of restrictedEntries({Magen:await loadMagenCatalog()})){
+    if(doc.type==='poder'||doc.flags[SYS].restrictedReference||indexedUids.has(key))continue;
+    doc.flags[SYS].restrictedUid=key;
+    if(include(doc.flags[SYS].hierarchy,doc.type))entries.push({doc,name:doc.name,meta:doc.flags[SYS].hierarchy});
    }
   }
  }catch(error){
@@ -40,7 +50,7 @@ export async function openSnsAbilityBrowser(actor, techniquesOnly=false, hijutsu
  <div class="form-group"><label>Level</label><select name="level"><option value="">All levels</option></select></div>
  <div class="form-group"><label>Search</label><input name="query" type="search" placeholder="Filter by name"></div>
  <div class="sns-ability-results" style="max-height:380px;overflow:auto;border:1px solid #777;padding:5px"></div></form>`;
- const dlg=new Dialog({title:`Shinobi Abilities — ${actor.name}`,content,buttons:{close:{label:'Close'}},render:html=>{
+ const dlg=new Dialog({title:`${owner==='Magen'?'Magen (Demonic Illusion)':'Shinobi Abilities'} — ${actor.name}`,content,buttons:{close:{label:'Close'}},render:html=>{
   const el=n=>html.find(`[name="${n}"]`);
   const selected=()=>entries.filter(x=>x.meta.family===el('family').val()&&x.meta.owner===el('owner').val());
   const rebuildOwners=()=>{const names=[...new Set(entries.filter(x=>x.meta.family===el('family').val()).map(x=>x.meta.owner))].sort();el('owner').html(names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join(''));rebuildFilters();};
@@ -51,7 +61,7 @@ export async function openSnsAbilityBrowser(actor, techniquesOnly=false, hijutsu
     try{const data=x.doc ? foundry.utils.deepClone(x.doc) : (await x.pack.getDocument(x.id))?.toObject();
      if(!data)throw Error('Item not found');
      const flags=data.flags?.[SYS];
-     const existing=actor.items.some(i=>['compendiumUid','restrictedUid'].some(key=>flags?.[key]&&i.getFlag(SYS,key)===flags[key]));
+     const existing=actor.items.some(i=>(isMagenPower(data)&&isMagenPower(i))||['compendiumUid','restrictedUid'].some(key=>flags?.[key]&&i.getFlag(SYS,key)===flags[key]));
      if(existing){ui.notifications.warn('This exact compendium ability is already on the character.');return;}
      delete data._id;delete data.folder;
      await actor.createEmbeddedDocuments('Item',[data]);ui.notifications.info(`Added ${x.name} to ${actor.name}. Check prerequisites and costs.`);

@@ -11,15 +11,21 @@ export function loadMagenCatalog(){
 export function groupMagenEntries(rows){
  return Array.from({length:10},(_,i)=>({level:i+1,entries:rows.filter(r=>r.level===i+1&&r.kind!=='Limited Aptitude').map(r=>({...r,pageText:r.sourcePages.join(', ')}))}));
 }
+export function isMagenPower(item){
+ if(item.type!=='poder')return false;
+ const own=item.flags?.[SYS]||{};
+ return (own.hierarchy?.owner==='Magen'&&own.hierarchy?.kind==='Powers')||
+  /^magen\s*(?:\(|$)/i.test(item.name||'')||
+  Object.values(item.flags||{}).some(s=>s&&typeof s==='object'&&s.hijutsu==='Magen'&&/power/i.test(s.category||''));
+}
 export function magenPowerLevel(actor){
  let level=0;
  for(const item of actor.items||[]){
-  if(item.type!=='poder')continue;
-  const own=item.flags?.[SYS]||{},sources=Object.values(item.flags||{});
-  const sourceMagen=sources.some(s=>s&&typeof s==='object'&&s.hijutsu==='Magen'&&/power/i.test(s.category||''));
-  if(!sourceMagen&&!(own.hierarchy?.owner==='Magen'&&own.hierarchy?.kind==='Powers')&&!/^magen\s*(?:\(|$)/i.test(item.name||''))continue;
-  const n=Number(item.system?.nivelUsado??item.system?.nivelPoder??1);if(Number.isInteger(n)&&n>=1&&n<=10)level=Math.max(level,n);
- }return level;
+  if(!isMagenPower(item))continue;
+  const n=Number(item.system?.purchasedLevel??item.system?.nivelUsado??item.system?.nivelPoder??1);
+  if(Number.isInteger(n)&&n>=1&&n<=10)level=Math.max(level,n);
+ }
+ return level;
 }
 export function magenParameters(powerLevel,intelligence){
  if(!Number.isInteger(powerLevel)||powerLevel<0||powerLevel>10||!Number.isFinite(intelligence)||intelligence<0)return null;

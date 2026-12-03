@@ -707,7 +707,7 @@
       {{#if isSummon}}<section class="sns-box"><h3>Species Abilities &amp; Conditional Techniques</h3><p>Click a name for actions, chakra costs, prerequisites and special rules. Resolve these effects manually.</p><table class="sns-table"><tbody>{{#each summonTechniqueItems as |item|}}<tr class="item-row" data-item-id="{{item.id}}"><td class="item-to-chat" style="cursor:pointer">{{item.name}}</td><td><a class="item-edit" title="Read or edit ability"><i class="fas fa-edit"></i></a></td></tr>{{/each}}</tbody></table></section>{{/if}}
       <button type="button" class="sns-ability-browser-open" style="margin:8px 0;width:auto"><i class="fas fa-book-open"></i> Browse Powers &amp; Abilities</button>
       
-      {{#unless isSummon}}<button type="button" class="sns-hijutsu-picker-open" style="margin:8px 0;width:auto">Add Hijutsu Power</button>{{/unless}}
+      {{#unless isSummon}}<button type="button" class="sns-hijutsu-picker-open" style="margin:8px 0;width:auto">Add Hijutsu Power</button> <button type="button" class="sns-magen-picker-open" style="margin:8px 0;width:auto">Magen (Demonic Illusion)</button>{{/unless}}
       <div class="sns-box" style="margin-bottom: 15px;">
         <h3><i class="fas fa-scroll" aria-hidden="true"></i> POWERS (Ninpou / Jutsu / Hijutsu) <span style="font-size: 11px; font-weight: normal;">({{evolucao.poderesGastos}} / {{evolucao.poderesTotais}} spent · {{evolucao.poderes}} remaining)</span> <a class="item-create" data-type="poder" style="cursor: pointer; font-size: 12px; background: rgba(0,0,0,0.1); padding: 2px 5px; border-radius: 3px;">+ Add Power</a> <a class="item-create" data-type="elemento">+ Add Element</a></h3>
         <table class="sns-table" style="text-align: center;">

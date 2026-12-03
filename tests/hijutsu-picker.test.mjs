@@ -37,3 +37,17 @@ test('bundled clan and Hijutsu powers are available before a compendium rebuild'
   assert.match(dialog.content, /<option>Clan<\/option>/);
   assert.match(dialog.content, /<option>Hijutsu<\/option>/);
 });
+
+test('Magen opens its own picker with no world compendium', async () => {
+  globalThis.game = { packs: [] };
+  globalThis.ui = { notifications: { warn: message => assert.fail(message) } };
+  let dialog;
+  globalThis.Dialog = class {
+    constructor(config) { dialog = config; }
+    render() {}
+  };
+  await openSnsAbilityBrowser({ name: 'Test Actor' }, false, false, 'Magen');
+  assert.match(dialog.title, /^Magen \(Demonic Illusion\)/);
+  assert.match(dialog.content, /<option>Hijutsu<\/option>/);
+  assert.doesNotMatch(dialog.content, /<option>Clan<\/option>/);
+});

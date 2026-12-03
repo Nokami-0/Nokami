@@ -345,6 +345,10 @@ export class ShinobiActorSheet extends BaseActorSheet {
     // A broken optional tab must not disable basic inventory actions.
     try{activatePuppetTab(html,this.actor);}catch(error){console.error('Puppet tab initialization failed',error);}
     html.find(".sns-technique-browser-open").on("click", event => { event.preventDefault(); openSnsAbilityBrowser(this.actor,true); });
+    html.find(".sns-magen-picker-open").on("click", event => {
+      event.preventDefault();
+      openSnsAbilityBrowser(this.actor, false, false, "Magen");
+    });
     html.find(".sns-hijutsu-picker-open").on("click", event => {
       event.preventDefault();
       openSnsAbilityBrowser(this.actor, false, true);

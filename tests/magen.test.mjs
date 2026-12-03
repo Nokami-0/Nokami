@@ -40,3 +40,9 @@ test('Magen tab DOM filtering hides unmatched groups without submitting the acto
  function wrap(nodes){return {length:nodes.length,find:s=>wrap(nodes.flatMap(n=>[...n.querySelectorAll(s)])),val:()=>nodes[0]?.value||'',on:(events,cb)=>{for(const n of nodes)for(const e of events.split(' '))n.addEventListener(e,cb);},each:cb=>nodes.forEach((n,i)=>cb(i,n))};}
  activateMagenTab(wrap([document]));const level=document.querySelector('[data-magen-filter=level]');for(const o of level.querySelectorAll('option'))o.selected=o.value==='10';let bubbled=0;document.addEventListener('change',()=>bubbled++);level.dispatchEvent(new window.Event('change',{bubbles:true}));const visible=[...document.querySelectorAll('.sns-magen-entry')].filter(e=>!e.hidden);assert.equal(visible.length,5);assert.equal(bubbled,0);assert.ok(visible.every(e=>e.dataset.magenLevel==='10'));
 });
+
+test('Magen uses the purchased level when resolving power parameters', () => {
+ assert.equal(magenPowerLevel({items:[{
+  type:'poder', name:'Magen (Demonic Illusion)', system:{purchasedLevel:5,nivelUsado:2}
+ }]}),5);
+});
