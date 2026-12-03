@@ -413,13 +413,14 @@ export class ShinobiActorSheet extends BaseActorSheet {
       const capped=henchman&&(!targets.length||targets.some(token=>!token.actor?.getFlag('shini-no-sho-altered','villageHenchman')));
       const base=henchman?henchmanNumbers(this.actor.system.cabecalho.nc).damage
         :summonAttack?summonEquipmentBase(attribute,item):Math.max(0,Math.ceil(attribute/2)+dda+modifier+aptitude.damage);
-      const accuracy = (this.actor.system.combate?.[ranged ? 'distancia' : 'corporal']?.total ?? 0) + aptitude.accuracy;
+      const improvisedPenalty = item.system.weaponCategory === 'improvised' ? 3 : 0;
+      const accuracy = (this.actor.system.combate?.[ranged ? 'distancia' : 'corporal']?.total ?? 0) + aptitude.accuracy - improvisedPenalty;
       const criticalMin = aptitude.criticalMin;
       const degrees=capped?[1,2,3]:[1,2,3,4];
       const options=degrees.map(n=>`<option value="${n}">Damage degree ${n}</option>`).join('');
       const degree=await new Promise(resolve=>new Dialog({
         title:`${item.name}: weapon damage`,
-        content:`<form><p>Base damage: ${base}${aptitude.damage && !henchman && !summonAttack ? ` (aptitudes: +${aptitude.damage})` : ''}. Select the damage degree determined by the actual attack and defense result.</p><select name="degree">${options}</select><p>${capped?'Against ordinary opponents, Henchman damage caps at Degree 3.':`Critical threat: ${criticalMin === 16 ? '16' : `${criticalMin}–16`}.`}</p></form>`,
+        content:`<form><p>Base damage: ${base}${aptitude.damage && !henchman && !summonAttack ? ` (aptitudes: +${aptitude.damage})` : ''}. Select the damage degree determined by the actual attack and defense result.</p>${improvisedPenalty ? `<p>Improvised weapon: −${improvisedPenalty} Accuracy.</p>` : ""}<select name="degree">${options}</select><p>${capped?'Against ordinary opponents, Henchman damage caps at Degree 3.':`Critical threat: ${criticalMin === 16 ? '16' : `${criticalMin}–16`}.`}</p></form>`,
         buttons:{attack:{label:'Roll Attack',callback:()=>resolve('attack')},apply:{label:'Calculate',callback:html=>resolve(Number(html.find('[name=degree]').val()))},cancel:{label:'Cancel',callback:()=>resolve(null)}},
         default:'apply',close:()=>resolve(null)
       }).render(true));

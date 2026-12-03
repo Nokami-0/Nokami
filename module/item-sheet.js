@@ -31,7 +31,8 @@ export class ShinobiItemSheet extends BaseItemSheet {
     context.isElemento = context.item.type === "elemento";
     context.isElement = context.isElemento;
     
-    context.weaponCategories={none:'Non-weapon',natural:'Natural',simple:'Simple',martial:'Martial',special:'Special',firearm:'Firearms'};
+    context.improvisedWeapon = context.item.system.weaponCategory === "improvised";
+    context.weaponCategories={none:'Non-weapon',natural:'Natural',simple:'Simple',martial:'Martial',improvised:'Improvised',special:'Special',firearm:'Firearms'};
     context.attackTypes={melee:'Melee (Strength)',ranged:'Ranged / Thrown (Dexterity)'};
     context.weaponSizes={light:'Light',medium:'Medium',long:'Long',heavy:'Heavy'};
     context.damageTypes={piercing:'Piercing',slashing:'Slashing',bludgeoning:'Bludgeoning',fire:'Fire',none:'Not applicable'};

@@ -92,6 +92,7 @@
         {{#if isEquipment}}
         <fieldset><legend>Weapon Rules</legend>
         <label>Category</label><select name="system.weaponCategory">{{selectOptions weaponCategories selected=system.weaponCategory}}</select>
+        {{#if improvisedWeapon}}<small>Attacks take −3 Accuracy. The GM sets weapon damage and critical range based on size and material.</small>{{/if}}
         <label>Consumable (ammo, tags, bombs, poisons)</label><input type="checkbox" name="system.consumable" {{checked system.consumable}} />
 <label>Consumable Kind</label><select name="system.consumableKind"><option value="">None / Other</option><option value="ammunition" {{#if (eq system.consumableKind "ammunition")}}selected{{/if}}>Ammunition</option><option value="explosive-tag" {{#if (eq system.consumableKind "explosive-tag")}}selected{{/if}}>Explosive Tag</option><option value="smoke-bomb" {{#if (eq system.consumableKind "smoke-bomb")}}selected{{/if}}>Smoke Bomb</option><option value="flash-bomb" {{#if (eq system.consumableKind "flash-bomb")}}selected{{/if}}>Flash Bomb</option><option value="poison" {{#if (eq system.consumableKind "poison")}}selected{{/if}}>Poison</option></select>
 <label>Value per item (Ryo)</label><input type="number" name="system.valorRyo" min="0" step="1" value="{{system.valorRyo}}" title="Book value or GM-set value; 0 when unspecified" />
