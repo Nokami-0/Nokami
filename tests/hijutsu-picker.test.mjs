@@ -60,3 +60,40 @@ test('the bundled browser catalog includes clan aptitudes and limited abilities'
   assert.equal(kind('Mist Body'), 'Aptitudes');
   assert.ok(catalog.filter(item => item.flags[systemId].hierarchy.kind === 'Limited Abilities').length > 20);
 });
+
+test('Aptitudes opens six searchable category lists from bundled data', async () => {
+  globalThis.game = { packs: [] };
+  globalThis.ui = { notifications: { warn: message => assert.fail(message) } };
+  let dialog;
+  globalThis.Dialog = class {
+    constructor(config) { dialog = config; }
+    render() {}
+  };
+  await openSnsAbilityBrowser({name:'Test Actor'});
+  assert.match(dialog.content, /class="sns-show-aptitudes"/);
+
+  const elements = new Map();
+  dialog.render({find(selector) {
+    if (!elements.has(selector)) {
+      elements.set(selector, {
+        value: '', markup: '', events: {},
+        val(value) { if (value === undefined) return this.value; this.value = value; return this; },
+        html(markup) { this.markup = markup; return this; },
+        on(event, listener) { this.events[event] = listener; return this; },
+        off() { return this; }
+      });
+    }
+    return elements.get(selector);
+  }});
+  elements.get('.sns-show-aptitudes').events.click();
+  const categories = elements.get('[name="owner"]');
+  for (const category of ['Special','Technique','Combat','Maneuver','General','Shinobi']) {
+    assert.match(categories.markup, new RegExp(category+' Aptitudes'));
+  }
+  categories.val('Combat Aptitudes').events.change();
+  assert.match(elements.get('.sns-ability-results').markup, /Ambidexterity/);
+  categories.val('Shinobi Aptitudes').events.change();
+  assert.match(elements.get('.sns-ability-results').markup, /Fascinate/);
+  categories.val('Special Aptitudes').events.change();
+  assert.match(elements.get('.sns-ability-results').markup, /Yellow Lightning/);
+});

@@ -90,6 +90,10 @@ function normalize(raw,source,file,index,scope){
  if(scope==='generalEffect'){meta.family='General Powers';meta.owner='General Ninpou Effects';meta.kind='Effects';meta.level=raw.effectLevel||null;}
  if(scope==='aptitude'){
   meta.aptitudePath=[clean(raw.book||'Source Unspecified'),clean(raw.aptitudeCategory||'Unclassified Aptitudes'),raw.referenceOnly?'Source References':'Individual Aptitudes'];
+  if(!raw.referenceOnly){
+   meta.family='Aptitudes';
+   meta.owner=meta.aptitudePath[1];
+  }
   meta.kind='Aptitudes';
  }
  if(scope==='equipment'){
@@ -151,19 +155,19 @@ function normalize(raw,source,file,index,scope){
  if(scope==='generalEffect'){system.descricao=String(raw.description||'');system.nivelPoder=raw.effectLevel??null;system.snsGeneralEffect={sourcePage:raw.sourcePage,sourceBook:raw.sourceBook,restriction:'General Ninpou / Basic Elements; check availability for each effect',referenceOnly:true};}
  if(scope==='aptitude'){system.descricao=String(raw.description||raw.details||'Source reference; see the cited rulebook pages.');system.snsAptitude={book:raw.book,category:raw.aptitudeCategory,sourcePage:raw.sourcePage,freeChoice:raw.freeChoice??null,referenceOnly:!!raw.referenceOnly,mechanicsVerified:!!raw.mechanicsVerified,rulesExtractionMethod:raw.rulesExtractionMethod||null,sourceDocument:raw.sourceDocument||null};}
  const icon=group==='poisons'?'icons/svg/poison.svg':group==='equipment'?'icons/svg/sword.svg':meta.kind==='Aptitudes'?'icons/svg/upgrade.svg':'icons/svg/book.svg';
- return {name,type,system,img:raw.img||icon,flags:{[SNSC]:{...(raw.flags?.[SNSC]||{}),compendiumUid:`${file}:${index}`,source,category:group,hierarchy:meta,sourceFlags:raw.flags||{},generatedBy:'sns-compendiums'}}};
+ return {name,type,system,img:raw.img||icon,flags:{[SNSC]:{...(raw.flags?.[SNSC]||{}),compendiumUid:`${file}:${index}`,...(scope==='aptitude'&&raw.freeChoice===true?{freeAptitudeChoice:true}:{}),source,category:group,hierarchy:meta,sourceFlags:raw.flags||{},generatedBy:'sns-compendiums'}}};
 }
 let restrictedCatalog;
 
 export function loadRestrictedAbilityCatalog() {
  if (!restrictedCatalog) {
-  const sources = SNS_FILES.filter(([, , scope]) => ['clan', 'hijutsu', 'mixed'].includes(scope));
+  const sources = SNS_FILES.filter(([, , scope]) => ['clan', 'hijutsu', 'mixed', 'aptitude'].includes(scope));
   restrictedCatalog = Promise.all(sources.map(async ([file, source, scope]) => {
    const response = await fetch(`systems/${SNSC}/integrated/data/${file}`);
    if (!response.ok) throw Error(`Could not load ${file} (HTTP ${response.status})`);
    const rows = await response.json();
    return rows.flatMap((row, index) => {
-    if (row.type === 'equipamento') return [];
+    if (row.type === 'equipamento' || (scope === 'aptitude' && row.referenceOnly)) return [];
     const doc = normalize(row, source, file, index, scope);
     return doc ? [doc] : [];
    });
