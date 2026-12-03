@@ -45,7 +45,7 @@ function metaFor(raw,file,scope){
  }
  const cat=String(flags.category||raw.category||'').toLowerCase();
  const type=String(raw.type||'').toLowerCase();
- const kind=/\bskill|perícia|pericia/.test(cat)?'Skills':type==='aptidao'||/aptitude|abilit/.test(cat)?'Aptitudes':type==='poder'&&/power/.test(cat)?'Powers':/technique|jutsu|effect|mode/.test(cat)||type==='elemento'?'Techniques':type==='poder'||/power/.test(cat)?'Powers':'Other Abilities';
+ const kind=type==='equipamento'?'Equipment':/\blimited\b/.test(cat)?'Limited Abilities':/\bspecial aptitudes?\b/.test(cat)?'Special Aptitudes':/\bskills?\b|perícia|pericia/.test(cat)?'Skills':type==='aptidao'||/aptitude|abilit/.test(cat)?'Aptitudes':type==='poder'&&/power/.test(cat)?'Powers':/technique|jutsu|effect|mode/.test(cat)||type==='elemento'?'Techniques':type==='poder'||/power/.test(cat)?'Powers':'Other Abilities';
  const explicit=flags.level??raw.system?.nivel??raw.system?.nivelPoder;
  const level=explicit!==undefined&&explicit!==null&&String(explicit).trim()!==''&&Number.isInteger(Number(explicit))&&Number(explicit)>0?Number(explicit):null;
  return {family,owner,kind,level,category:raw.category,associations:{clan,hijutsu,kekkeiGenkai:kekkei,kinjutsu,group},restriction:clean(flags.classification||flags.groupType)};
@@ -107,7 +107,7 @@ function normalize(raw,source,file,index,scope){
    if(/firearm/i.test(className))meta.equipmentPath=[meta.equipmentFolder,'Firearms'];
   }else if(file==='shinobi-items-services__catalog.json')meta.equipmentPath=[meta.equipmentFolder,clean(raw.category||'Other Items')];
  }
- const type=['equipamento','poder','aptidao','elemento'].includes(raw.type)?raw.type:group==='poisons'||group==='equipment'?'equipamento':meta.kind==='Aptitudes'||meta.kind==='Skills'?'aptidao':scope==='generalEffect'?'elemento':'poder';
+ const type=['equipamento','poder','aptidao','elemento'].includes(raw.type)?raw.type:group==='poisons'||group==='equipment'?'equipamento':['Aptitudes','Skills','Limited Abilities','Special Aptitudes'].includes(meta.kind)?'aptidao':scope==='generalEffect'?'elemento':'poder';
  const system=foundry.utils.deepClone(raw.system&&typeof raw.system==='object'?raw.system:{});
  if(!system.descricao)system.descricao=String(raw.details||raw.description||raw.effect||raw.notes||`Source: ${source}`);
  if(group==='equipment'){
@@ -163,7 +163,7 @@ export function loadRestrictedAbilityCatalog() {
    if (!response.ok) throw Error(`Could not load ${file} (HTTP ${response.status})`);
    const rows = await response.json();
    return rows.flatMap((row, index) => {
-    if (row.type !== 'poder' && file !== 'sns-supplemental-hijutsu__items.json') return [];
+    if (row.type === 'equipamento') return [];
     const doc = normalize(row, source, file, index, scope);
     return doc ? [doc] : [];
    });

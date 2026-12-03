@@ -51,3 +51,12 @@ test('Magen opens its own picker with no world compendium', async () => {
   assert.match(dialog.content, /<option>Hijutsu<\/option>/);
   assert.doesNotMatch(dialog.content, /<option>Clan<\/option>/);
 });
+
+test('the bundled browser catalog includes clan aptitudes and limited abilities', async () => {
+  const catalog = await loadRestrictedAbilityCatalog();
+  const kind = name => catalog.find(item => item.name === name)?.flags[systemId].hierarchy.kind;
+  assert.equal(kind('Beekeeper'), 'Limited Abilities');
+  assert.equal(kind('Yellow Lightning'), 'Special Aptitudes');
+  assert.equal(kind('Mist Body'), 'Aptitudes');
+  assert.ok(catalog.filter(item => item.flags[systemId].hierarchy.kind === 'Limited Abilities').length > 20);
+});

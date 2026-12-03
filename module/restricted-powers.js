@@ -3,9 +3,29 @@ import {loadSenjutsuCatalog} from './senjutsu.js';
 import {loadTensaiCatalog} from './tensai.js';
 const SYS='shini-no-sho-altered';
 export const RESTRICTED_PACK='world.sns-restricted-powers';
+const magenAptitudes = [
+ ['Fascinate',4,true,3,'Standard Action. One target within 5 m tests Intelligence against DC 6 + your Intelligence or becomes Fascinated for the scene. Damage ends it. From the second affected turn the target can retry before acting, with a cumulative −1 DC per retry. Once per target per scene.'],
+ ['Mirage',2,true,0,'Standard Action. Pay 1 Chakra per size category manually. Create an anchored visual illusion within 5 m. Maximum size is Small, Medium at Intelligence 8, Large at 12 and Huge at 16. Static images are Continuous and moving images Sustained. Touch or Chakra Vision reveals it. Once identified, Kai can remove it without a test. Dismiss it as a Free Action.'],
+ ['Deep Illusion',5,false,0,'Passive. Add 1 to eligible genjutsu resistance DCs or 2 against Kai. Magen’s published DC already includes its ordinary bonus.']
+];
+
+export async function loadRestrictedPowerEntries(){
+ const [Magen,Senjutsu,Tensai]=await Promise.all([loadMagenCatalog(),loadSenjutsuCatalog(),loadTensaiCatalog()]);
+ return restrictedEntries({Magen,Senjutsu,Tensai});
+}
+
 export function restrictedEntries(catalogs){
  const result=[];
  for(const [owner,rows] of Object.entries(catalogs)){
+  if(owner==='Magen')for(const [name,intelligence,free,chakra,rules] of magenAptitudes){
+   const key=`Magen:prerequisite:${name.toLowerCase().replaceAll(' ','-')}`;
+   result.push({key,path:['Magen','Prerequisite Aptitudes'],doc:{
+    name,type:'aptidao',img:'icons/svg/upgrade.svg',
+    system:{tipo:'Genjutsu Aptitude',preRequisito:`Intelligence ${intelligence}`,gratuita:false,custoChakra:chakra,
+     descricao:`Intelligence ${intelligence}. ${free?'Eligible as a free starting aptitude or for purchase.':'Costs 2 Power Points.'} ${rules} Source: Shinobi no Sho Basic Book 4.1b, Aptidões.`},
+    flags:{[SYS]:{restrictedUid:key,freeAptitudeChoice:free,hierarchy:{family:'Hijutsu',owner:'Magen',kind:'Aptitudes'}}}
+   }});
+  }
   const routes=owner==='Tensai'?['Versatility','Hibon Ninpou']:[owner];
   for(const route of routes){
    const rule=rows.find(r=>route==='Versatility'?r.id==='versatility':route==='Hibon Ninpou'?r.kind==='Power Route':r.level===0);
@@ -16,7 +36,7 @@ export function restrictedEntries(catalogs){
    const section=aptitude?(/Special/.test(r.kind)?'Special Aptitudes':'Restricted Aptitudes'):r.kind==='Clan Reference'?'Clan References':reference?'Rules & Progression':'Effects & Techniques';
    const details=[r.description,`Restricted to: ${owner}`,r.prerequisites?`Prerequisites: ${r.prerequisites}`:'',r.clan?`Clan source: ${r.clan} — original clan restrictions still apply.`:'',`Required level: ${r.level}`,r.chakraCost!==undefined?`Chakra cost: ${r.chakraCost}`:'',r.cost?`Cost: ${r.cost}`:'',r.action?`Action: ${r.action}`:'',`${r.sourceBook||'Basic Book'}, pp. ${r.sourcePages.join(', ')}`,reference?'Rules reference; does not grant a power or aptitude.':'Import only abilities you have purchased and meet the prerequisites for. Track costs and effects under the printed rules.'].filter(Boolean).join('\n\n');
    const path=aptitude?[section,owner]:r.kind==='Clan Reference'?['Special Aptitudes','Clan References',r.clan||owner]:r.id==='special-limit'?['Special Aptitudes','Rules']:[owner,section,...(r.level>0?[`Level ${r.level}`]:[])];
-   result.push({key:`${owner}:${r.id}`,path,doc:{name:`${r.name}${r.level>0?` — ${owner} ${r.level}`:''}`,type:aptitude?'aptidao':'elemento',img:aptitude?'icons/svg/upgrade.svg':'icons/svg/book.svg',system:{descricao:details,preRequisito:r.prerequisites||`${owner} ${r.level}; see description`,tipo:r.kind,nivel:0,nivelPoder:r.level,custo: r.cost??(r.chakraCost!==undefined?`${r.chakraCost} Chakra`:'See description')},flags:{[SYS]:{restrictedReference:reference,requiredLevel:r.level,clan:r.clan||'',hierarchy:{family:r.clan?'Clan':'Hijutsu',owner:r.clan||owner,kind:aptitude?'Aptitudes':'Techniques',level:r.level},restrictedTo:owner}}}});
+   result.push({key:`${owner}:${r.id}`,path,doc:{name:`${r.name}${r.level>0?` — ${owner} ${r.level}`:''}`,type:aptitude?'aptidao':'elemento',img:aptitude?'icons/svg/upgrade.svg':'icons/svg/book.svg',system:{descricao:details,preRequisito:r.prerequisites||`${owner} ${r.level}; see description`,tipo:r.kind,nivel:0,nivelPoder:r.level,custo: r.cost??(r.chakraCost!==undefined?`${r.chakraCost} Chakra`:'See description')},flags:{[SYS]:{restrictedReference:reference,requiredLevel:r.level,clan:r.clan||'',hierarchy:{family:r.clan?'Clan':'Hijutsu',owner:r.clan||owner,kind:r.kind==='Limited Aptitude'?'Limited Abilities':/Special.*Aptitude/.test(r.kind)?'Special Aptitudes':aptitude?'Aptitudes':'Techniques',level:r.level},restrictedTo:owner}}}});
   }
  }
  return result;
@@ -27,8 +47,7 @@ export function buildRestrictedPowers(){
  pending=(async()=>{
   if(!game.user.isGM)throw Error('GM permissions required');
   // Load and validate everything before making changes to the world.
-  const [Magen,Senjutsu,Tensai]=await Promise.all([loadMagenCatalog(),loadSenjutsuCatalog(),loadTensaiCatalog()]);
-  const entries=restrictedEntries({Magen,Senjutsu,Tensai});
+  const entries=await loadRestrictedPowerEntries();
   const pack=game.packs.get(RESTRICTED_PACK)||await CompendiumCollection.createCompendium({name:'sns-restricted-powers',label:'Restricted Powers',type:'Item',package:'world',ownership:{PLAYER:'OBSERVER',ASSISTANT:'OWNER'}});
   const locked=pack.locked; if(locked)await pack.configure({locked:false});
   try{
